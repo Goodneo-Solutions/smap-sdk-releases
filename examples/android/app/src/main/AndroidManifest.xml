@@ -2,6 +2,9 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- The location example asks for these itself; the SDK never asks (MAP-SDK-DESIGN M129). -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
 
     <application
         android:allowBackup="false"
@@ -16,6 +19,7 @@
             </intent-filter>
         </activity>
         <activity android:name=".SmallMapActivity" android:exported="true" />
+        <activity android:name=".LocationActivity" android:exported="true" />
     </application>
 
 </manifest>
