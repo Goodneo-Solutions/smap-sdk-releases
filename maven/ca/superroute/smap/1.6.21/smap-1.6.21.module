@@ -1,0 +1,159 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "ca.superroute",
+    "module": "smap",
+    "version": "1.6.21",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.14.3"
+    }
+  },
+  "variants": [
+    {
+      "name": "releaseVariantReleaseApiPublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "org.maplibre.gl",
+          "module": "android-sdk",
+          "version": {
+            "requires": "13.6.1"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-android",
+          "version": {
+            "requires": "1.10.2"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.2.20"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "smap-1.6.21.aar",
+          "url": "smap-1.6.21.aar",
+          "size": 1789496,
+          "sha512": "3e787df71b9f58efb2c6155587cd07da555a95bccbe2061e2d3a4e5e533ef15152fb825dd859fa6ffb08d853d682011821e51f444391b24dbed03f01e899cb9f",
+          "sha256": "3d5ac4301d7a63d9b6622d59019833fd61367cbfa0282f0986b4cbccf1c60294",
+          "sha1": "467dbcfba1f863058f371b5f4755f9f31df2e7c3",
+          "md5": "d190f1fd725d2ecfb377fd60af3a150f"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseRuntimePublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "com.google.code.gson",
+          "module": "gson",
+          "version": {
+            "requires": "2.10.1"
+          }
+        },
+        {
+          "group": "com.squareup.okhttp3",
+          "module": "okhttp",
+          "version": {
+            "requires": "4.12.0"
+          }
+        },
+        {
+          "group": "com.google.android.filament",
+          "module": "filament-android",
+          "version": {
+            "requires": "1.71.5"
+          }
+        },
+        {
+          "group": "com.google.android.filament",
+          "module": "gltfio-android",
+          "version": {
+            "requires": "1.71.5"
+          }
+        },
+        {
+          "group": "com.google.android.filament",
+          "module": "filament-utils-android",
+          "version": {
+            "requires": "1.71.5"
+          }
+        },
+        {
+          "group": "org.maplibre.gl",
+          "module": "android-sdk",
+          "version": {
+            "requires": "13.6.1"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-android",
+          "version": {
+            "requires": "1.10.2"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.2.20"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "smap-1.6.21.aar",
+          "url": "smap-1.6.21.aar",
+          "size": 1789496,
+          "sha512": "3e787df71b9f58efb2c6155587cd07da555a95bccbe2061e2d3a4e5e533ef15152fb825dd859fa6ffb08d853d682011821e51f444391b24dbed03f01e899cb9f",
+          "sha256": "3d5ac4301d7a63d9b6622d59019833fd61367cbfa0282f0986b4cbccf1c60294",
+          "sha1": "467dbcfba1f863058f371b5f4755f9f31df2e7c3",
+          "md5": "d190f1fd725d2ecfb377fd60af3a150f"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseSourcePublication",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "smap-1.6.21-sources.jar",
+          "url": "smap-1.6.21-sources.jar",
+          "size": 348787,
+          "sha512": "784c3ee69c754fed5aa931e5e1156ba82671bdd2666ce158dc3d66741c238616d8905e1eddc1310a3bf18f7811712416494da13db27ecc18f8889d3b07940b9f",
+          "sha256": "b2b49b1b76c6760349cdfa284b6214c24609f596f1ccec4a0f9bbeaf6d7dc589",
+          "sha1": "381ab12ee54a2e9a1b56c7a21ef73b23d66e65dc",
+          "md5": "6e6e48f91de3f7d6223b0d13ebc2d7f2"
+        }
+      ]
+    }
+  ]
+}
