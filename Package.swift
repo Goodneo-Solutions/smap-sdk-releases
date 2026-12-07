@@ -1,11 +1,11 @@
 // swift-tools-version:5.9
 import PackageDescription
 
-// sMap for iOS and macOS, release 1.6.25. Built from the sMap SDK by its release workflow; do not edit by hand.
+// sMap for iOS and macOS, release 1.6.26. Built from the sMap SDK by its release workflow; do not edit by hand.
 // - SMap (iOS 14+): the map in a native view (UIKit and SwiftUI).
 // - SMapMac (macOS 12+): the map in the system web view running the bundled Web SDK (AppKit and SwiftUI).
 // Both re-export SMapCore. Documentation: https://open.superroute.ca/developer/smap
-let release = "https://github.com/Goodneo-Solutions/smap-sdk-releases/releases/download/1.6.25"
+let release = "https://github.com/Goodneo-Solutions/smap-sdk-releases/releases/download/1.6.26"
 
 let package = Package(
     name: "SMap",
@@ -22,17 +22,17 @@ let package = Package(
         .binaryTarget(
             name: "SMapCore",
             url: "\(release)/SMapCore.xcframework.zip",
-            checksum: "52c1195b847bb815be24cddb7698cb046c7bbe24858b21e3f68d92c77eb7d8d6"
+            checksum: "973a90e6f1f69ac918b31d39fdbf62d80b67a84ee3db77deb5117b9782997f76"
         ),
         .binaryTarget(
             name: "SMap",
             url: "\(release)/SMap.xcframework.zip",
-            checksum: "a6fe1cd286ef902fecf3389b2b60bda6ebcda2d94e8fcfa234d4c3d1bfe3c09f"
+            checksum: "949e431262f2ecfc64180ca7a75cd779789812768f2f5fc661f3c04309920a76"
         ),
         .binaryTarget(
             name: "SMapMac",
             url: "\(release)/SMapMac.xcframework.zip",
-            checksum: "7d29bc9f7922896fb31a9dc180690f5b71c590296f1eb0fc2d6913414dc832e1"
+            checksum: "73e2f926c7363858e0f9d6dcdc171becfad1dd531c917ed07e6240f1cb7df694"
         ),
         .target(
             name: "SMapIOS",
