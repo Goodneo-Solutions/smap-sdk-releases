@@ -47,7 +47,7 @@ class LocationActivity : Activity() {
                 center = LatLng(43.6532, -79.3832),
                 zoom = 13.0,
                 language = "en",
-                renderer = if (intent?.getStringExtra("renderer") == "srender") ca.superroute.smap.SMapRenderer.SRENDER else ca.superroute.smap.SMapRenderer.MAPLIBRE,
+                renderer = if (intent?.getStringExtra("renderer") == "maplibre") ca.superroute.smap.SMapRenderer.MAPLIBRE else ca.superroute.smap.SMapRenderer.SRENDER,
             ),
         )
         map.onCreate(savedInstanceState)

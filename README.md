@@ -11,7 +11,7 @@ Superroute's sMap service: five colour schemes, labels in any language, points (
 
 Documentation: https://open.superroute.ca/developer/smap
 
-Latest release: **1.6.29**
+Latest release: **1.6.50**
 
 ## iOS and macOS (Swift Package Manager)
 
@@ -19,15 +19,17 @@ In Xcode, *File › Add Package Dependencies…* with `https://github.com/Goodne
 `Package.swift`:
 
 ```swift
-.package(url: "https://github.com/Goodneo-Solutions/smap-sdk-releases", from: "1.6.29")
+.package(url: "https://github.com/Goodneo-Solutions/smap-sdk-releases", from: "1.6.50")
 // target dependency, iOS 14+:
 .product(name: "SMap", package: "smap-sdk-releases")
 // target dependency, macOS 12+:
 .product(name: "SMapMac", package: "smap-sdk-releases")
 ```
 
-The SDKs are XCFrameworks with library evolution, attached to each GitHub Release. The package brings the rendering
-engine and the glTF reader on iOS as its own dependencies; on macOS the bundled Web SDK is inside `SMapMac.framework`.
+The SDKs are XCFrameworks with library evolution, attached to each GitHub Release. On iOS the map is drawn by sRender,
+Superroute's own map engine (`SRender.xcframework`, attached to the release `srender-<version>`), with the second
+engine beside it for `renderer = .maplibre` and wherever sRender cannot start; the package brings both engines and the
+glTF reader as its own dependencies. On macOS the bundled Web SDK is inside `SMapMac.framework`.
 
 ## Android (Gradle)
 
@@ -43,11 +45,13 @@ dependencyResolutionManagement {
 
 // app/build.gradle.kts
 dependencies {
-    implementation("ca.superroute:smap:1.6.29")
+    implementation("ca.superroute:smap:1.6.50")
 }
 ```
 
-Android 6.0 (API 23) and later.
+Android 6.0 (API 23) and later. `ca.superroute:smap` brings sRender (`ca.superroute:srender`, from the same
+repository), which draws the map by default on Android 8.0 (API 26) and later; below that, and with
+`renderer = SMapRenderer.MAPLIBRE`, the second engine draws it.
 
 ## Other platforms
 
@@ -56,7 +60,7 @@ Android 6.0 (API 23) and later.
 | Web (JavaScript) | `npm install @superrouteca/smap` |
 | React | `npm install @superrouteca/smap-react @superrouteca/smap` |
 | React Native | `npm install @superrouteca/smap-react-native` |
-| Flutter | `smap_flutter: ^1.6.29` in `pubspec.yaml` |
+| Flutter | `smap_flutter: ^1.6.50` in `pubspec.yaml` |
 | Windows | `dotnet add package Superroute.SMap.Wpf` or `dotnet add package Superroute.SMap.WinForms` |
 | Leaflet, OpenLayers, Mapbox GL JS, deck.gl, ArcGIS, CesiumJS | `npm install @superrouteca/smap-leaflet` (`-openlayers`, `-mapbox`, `-deckgl`, `-arcgis`, `-cesium`) |
 

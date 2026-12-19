@@ -112,8 +112,8 @@ class MainActivity : Activity() {
                 roadAttributes = ca.superroute.smap.SMapRoadAttributesOptions(groups = savedRoadAttributes(), detail = roadDetail()),
                 // Traffic: hidden until its button is pressed; an app's getToken asks its own server for a new token.
                 traffic = BuildConfig.SMAP_TRAFFIC_TOKEN.ifEmpty { null }?.let { t -> ca.superroute.smap.SMapTrafficOptions(getToken = { t }) },
-                // `adb shell am start … --es renderer srender`: drawn by sRender where this build carries it.
-                renderer = if (intent?.getStringExtra("renderer") == "srender") ca.superroute.smap.SMapRenderer.SRENDER else ca.superroute.smap.SMapRenderer.MAPLIBRE,
+                // Drawn by sRender (the default); `adb shell am start … --es renderer maplibre`: drawn by MapLibre.
+                renderer = if (intent?.getStringExtra("renderer") == "maplibre") ca.superroute.smap.SMapRenderer.MAPLIBRE else ca.superroute.smap.SMapRenderer.SRENDER,
             ),
         )
         map.onCreate(savedInstanceState)
