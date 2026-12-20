@@ -34,8 +34,8 @@ struct DemoScreen: View {
         if let base = env["SMAP_BASE_URL"].flatMap(URL.init(string:)) { o.baseURL = base }
         if let token = env["SMAP_TOKEN"], !token.isEmpty { o.token = token }
         if let key = env["SMAP_API_KEY"], !key.isEmpty { o.apiKey = key }
-        // Drawn by MapLibre (the default); SMAP_RENDERER=srender: drawn by sRender.
-        if env["SMAP_RENDERER"] == "srender" { o.renderer = .srender }
+        // Drawn by sRender (the default); SMAP_RENDERER=maplibre: drawn by MapLibre.
+        if env["SMAP_RENDERER"] == "maplibre" { o.renderer = .maplibre }
         // A start view for checks, e.g. SMAP_VIEW=43.6555,-79.385,17,55 (lat, lng, zoom, tilt).
         if let v = env["SMAP_VIEW"]?.split(separator: ",").compactMap({ Double($0) }), v.count >= 3 {
             o.center = CLLocationCoordinate2D(latitude: v[0], longitude: v[1]); o.zoom = v[2]
