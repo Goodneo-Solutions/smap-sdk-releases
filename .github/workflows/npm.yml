@@ -1,0 +1,64 @@
+# Written by the sMap SDK's release tools (its tools/release/releases-repo); edit it there.
+#
+# Publishes the nine npm packages of a release from the tarballs of the GitHub Release <version>, checked against its
+# SHA256SUMS, through npm Trusted Publishing (OIDC, no npm token). npm accepts that from GitHub's own runners only,
+# so it runs here, in the public repository. Each package on npmjs.com names this repository and npm.yml as its
+# trusted publisher. A package already published is left alone, so a run can be repeated.
+name: npm
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Existing sMap release (x.y.z)'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: smap-npm-${{ inputs.version }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    env:
+      VERSION: ${{ inputs.version }}
+      # @superrouteca/smap first: the others depend on it.
+      NAMES: smap smap-react smap-leaflet smap-openlayers smap-mapbox smap-deckgl smap-arcgis smap-cesium smap-react-native
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          registry-url: https://registry.npmjs.org
+      # Trusted Publishing needs npm 11.5.1 or later.
+      - run: npm install -g npm@11 --ignore-scripts
+      - name: Every tarball is the released one
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "not a version: $VERSION"; exit 1; }
+          gh release download "$VERSION" --repo "$GITHUB_REPOSITORY" -p SHA256SUMS -p '*.tgz'
+          for name in $NAMES; do
+            file="superrouteca-$name-$VERSION.tgz"
+            awk -v f="$file" '$2 == f {print $1 "  " f}' SHA256SUMS | sha256sum --check --strict -
+            tar -xOzf "$file" package/package.json | jq -e --arg n "@superrouteca/$name" --arg v "$VERSION" \
+              '.name == $n and .version == $v'
+          done
+      # No provenance, as before: npm refuses a statement whose source repository is not the package's public one.
+      - name: Publish
+        run: |
+          set -euo pipefail
+          for name in $NAMES; do
+            file="./superrouteca-$name-$VERSION.tgz"
+            if npm view "@superrouteca/$name@$VERSION" version > /dev/null 2>&1; then
+              echo "@superrouteca/$name@$VERSION is already published"
+            else
+              npm publish "$file" --access public --ignore-scripts --provenance=false
+            fi
+          done
