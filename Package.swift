@@ -1,13 +1,13 @@
 // swift-tools-version:5.9
 import PackageDescription
 
-// sMap for iOS and macOS, release 1.7.0. Built from the sMap SDK by its release workflow; do not edit by hand.
+// sMap for iOS and macOS, release 1.7.1. Built from the sMap SDK by its release workflow; do not edit by hand.
 // - SMap (iOS 14+): the map in a native view (UIKit and SwiftUI).
 // - SMapMac (macOS 12+): the map in the system web view running the bundled Web SDK (AppKit and SwiftUI).
 // Both re-export SMapCore. Documentation: https://open.superroute.ca/developer/smap
-let release = "https://github.com/Goodneo-Solutions/smap-sdk-releases/releases/download/1.7.0"
+let release = "https://github.com/Goodneo-Solutions/smap-sdk-releases/releases/download/1.7.1"
 // sRender, Superroute's map engine, which SMap draws with by default: its own release in this repository.
-let srender = "https://github.com/Goodneo-Solutions/smap-sdk-releases/releases/download/srender-1.2.12"
+let srender = "https://github.com/Goodneo-Solutions/smap-sdk-releases/releases/download/srender-1.2.15"
 
 let package = Package(
     name: "SMap",
@@ -24,22 +24,22 @@ let package = Package(
         .binaryTarget(
             name: "SMapCore",
             url: "\(release)/SMapCore.xcframework.zip",
-            checksum: "d6a3d7d1fae8e500e76ded3fd173b6f7a52d355a62a7b823d8b34b263ee01a3c"
+            checksum: "383d5a7f8a4b4ea0e4ebd93e15423b834135bed6fbfad1b27be139c84cfd3382"
         ),
         .binaryTarget(
             name: "SMap",
             url: "\(release)/SMap.xcframework.zip",
-            checksum: "5ec518079f82019c51bf1c7c171d72ee733707f1e37e1a1f3c71f47c9f622f3e"
+            checksum: "aa80930d1545939db625020f2288b4ba2159f0fe22d5e85ace1701fff6c4b59c"
         ),
         .binaryTarget(
             name: "SRender",
             url: "\(srender)/SRender.xcframework.zip",
-            checksum: "ee40f86f8909b6b2a4adce2e9f1e1ac254236b62b698ad4df6c315c9195fc5b1"
+            checksum: "980388b995f23a6129724ad815a65e3cc97bea4a8791241a09c7766c1218e1c5"
         ),
         .binaryTarget(
             name: "SMapMac",
             url: "\(release)/SMapMac.xcframework.zip",
-            checksum: "a19cd4343df354a37fe5dc2face32a79230ee29c795d0acd0c8ef1b19d0fa90c"
+            checksum: "6658ae502acd3f01cb579cfd9578ea7653352dc6c561a292c16c0eda0b6736db"
         ),
         .target(
             name: "SMapIOS",
