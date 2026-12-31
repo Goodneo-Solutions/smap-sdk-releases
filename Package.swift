@@ -1,11 +1,11 @@
 // swift-tools-version:5.9
 import PackageDescription
 
-// sMap for iOS and macOS, release 1.7.5. Built from the sMap SDK by its release workflow; do not edit by hand.
+// sMap for iOS and macOS, release 1.7.6. Built from the sMap SDK by its release workflow; do not edit by hand.
 // - SMap (iOS 14+): the map in a native view (UIKit and SwiftUI).
 // - SMapMac (macOS 12+): the map in the system web view running the bundled Web SDK (AppKit and SwiftUI).
 // Both re-export SMapCore. Documentation: https://open.superroute.ca/developer/smap
-let release = "https://github.com/Goodneo-Solutions/smap-sdk-releases/releases/download/1.7.5"
+let release = "https://github.com/Goodneo-Solutions/smap-sdk-releases/releases/download/1.7.6"
 // sRender, Superroute's map engine, which SMap draws with by default: its own release in this repository.
 let srender = "https://github.com/Goodneo-Solutions/smap-sdk-releases/releases/download/srender-1.2.15"
 
@@ -24,12 +24,12 @@ let package = Package(
         .binaryTarget(
             name: "SMapCore",
             url: "\(release)/SMapCore.xcframework.zip",
-            checksum: "6403cd9b092583a443ed27e5cf3c026d5ea0a5cdc091aae7d55339d8799c9598"
+            checksum: "ab46f04154f7d501f0656d6d0b93edd0eff82a245a4bf0427290a589b909dfa1"
         ),
         .binaryTarget(
             name: "SMap",
             url: "\(release)/SMap.xcframework.zip",
-            checksum: "f35e10ef4082bc5ec87ee3dc213fe647d107f021482a7d614d2e5ed6f9582af8"
+            checksum: "7f6be9b59eaded760774c6d64eb9014f90d23bde45fb9dfa387c8c87d01bda90"
         ),
         .binaryTarget(
             name: "SRender",
@@ -39,7 +39,7 @@ let package = Package(
         .binaryTarget(
             name: "SMapMac",
             url: "\(release)/SMapMac.xcframework.zip",
-            checksum: "824d31d9d8a4828c55786554433ba772f23bb218d7525076cff47ace0ac8e97f"
+            checksum: "93782423d372617b6db84ee5c14f970771e0f5e281caa81b8101342dac4d3bb4"
         ),
         .target(
             name: "SMapIOS",
