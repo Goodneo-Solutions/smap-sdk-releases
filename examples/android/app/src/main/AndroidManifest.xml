@@ -21,6 +21,7 @@
         <activity android:name=".SmallMapActivity" android:exported="true" />
         <activity android:name=".LocationActivity" android:exported="true" />
         <activity android:name=".TransitActivity" android:exported="true" />
+        <activity android:name=".BuildingsActivity" android:exported="true" />
     </application>
 
 </manifest>

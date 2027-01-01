@@ -3,8 +3,8 @@
   <groupId>ca.superroute</groupId>
   <artifactId>smap</artifactId>
   <versioning>
-    <latest>1.7.10</latest>
-    <release>1.7.10</release>
+    <latest>1.8.0</latest>
+    <release>1.8.0</release>
     <versions>
       <version>1.2.11</version>
       <version>1.2.12</version>
@@ -66,7 +66,8 @@
       <version>1.7.8</version>
       <version>1.7.9</version>
       <version>1.7.10</version>
+      <version>1.8.0</version>
     </versions>
-    <lastUpdated>20270101041646</lastUpdated>
+    <lastUpdated>20270101074348</lastUpdated>
   </versioning>
 </metadata>

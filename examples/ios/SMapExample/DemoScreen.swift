@@ -41,9 +41,18 @@ struct DemoScreen: View {
             o.center = CLLocationCoordinate2D(latitude: v[0], longitude: v[1]); o.zoom = v[2]
             if v.count > 3 { o.pitch = v[3] }
         }
+        // SMAP_BUILDINGS=1: the 3D buildings from the start, and the layers button opened without the
+        // demo's own layers and tools (for a picture).
+        if env["SMAP_BUILDINGS"] == "1" { o.buildings3D = true }
         o.tools = SMapToolsOptions(hidden: Set(UserDefaults.standard.stringArray(forKey: Self.toolsKey) ?? []),
                                    onChange: { UserDefaults.standard.set($0.hidden, forKey: Self.toolsKey) })
         return o
+    }
+
+    /// Presses the layers button, as a person would.
+    private func openLayers(_ view: UIView) {
+        if let b = view as? UIButton, b.accessibilityLabel == "Layers" { return b.sendActions(for: .touchUpInside) }
+        view.subviews.forEach(openLayers)
     }
 
     private static let toolsKey = "smap-example-hidden-tools"
@@ -73,6 +82,12 @@ struct DemoScreen: View {
                         let camera = map.mapView.camera
                         camera.pitch = v[3]
                         map.mapView.setCamera(camera, animated: false)
+                    }
+                    map.onBuildings3DChange { buildings = $0.enabled }
+                    buildings = map.buildings3D().enabled
+                    if ProcessInfo.processInfo.environment["SMAP_BUILDINGS"] == "1" {
+                        Task { @MainActor in await map.ready(); openLayers(map) }
+                        return
                     }
                     addDemoLayers(map)
                     addIndoorDemo(map)
