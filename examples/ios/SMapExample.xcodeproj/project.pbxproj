@@ -238,7 +238,7 @@
 			repositoryURL = "https://github.com/Goodneo-Solutions/smap-sdk-releases";
 			requirement = {
 				kind = exactVersion;
-				version = 1.7.8;
+				version = 1.7.9;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */
