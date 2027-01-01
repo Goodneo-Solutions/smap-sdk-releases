@@ -9,13 +9,13 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@superrouteca/smap": "1.8.1",
-    "@superrouteca/smap-react": "1.8.1",
+    "@superrouteca/smap": "1.8.2",
+    "@superrouteca/smap-react": "1.8.2",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "6.1.2",
-    "vite": "8.3.5"
+    "vite": "8.4.6"
   }
 }

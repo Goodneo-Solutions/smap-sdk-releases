@@ -48,5 +48,5 @@ kotlin {
 }
 
 dependencies {
-    implementation("ca.superroute:smap:1.8.1")
+    implementation("ca.superroute:smap:1.8.2")
 }
